@@ -10,6 +10,7 @@ class_name Player
 @onready var head: Node3D = $Head
 @onready var camera: Camera3D = $Head/Camera
 @onready var ray_cast: RayCast3D = $Head/RayCast
+# OpenAI Codex: Rock menu references and scroll state.
 @onready var rock_menu: PanelContainer = $RockMenuLayer/RockMenu
 @onready var information: RichTextLabel = $RockMenuLayer/RockMenu/VBoxContainer/Information
 @onready var proceed_prompt: Label = $RockMenuLayer/RockMenu/VBoxContainer/ProceedPrompt
@@ -23,6 +24,7 @@ var info_scroll: VScrollBar
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	# OpenAI Codex: Configure the interaction ray and initialize the menu.
 	ray_cast.target_position = Vector3(0, 0, -3)
 	ray_cast.enabled = true
 	ray_cast.add_exception(self)
@@ -38,11 +40,13 @@ func _physics_process(delta: float) -> void:
 		velocity += get_gravity() * delta
 
 	# Handle jump.
+	# OpenAI Codex: Added the menu guard to the existing jump check.
 	if not rock_menu.visible and Input.is_action_just_pressed("jump") and is_on_floor():
 		velocity.y = jump_strength
 
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
+	# OpenAI Codex: Added the menu guard to the existing movement input.
 	var input_dir := Vector2.ZERO if rock_menu.visible else Input.get_vector("left", "right", "forward", "backward")
 	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 	if direction:
@@ -55,6 +59,7 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 func _input(event: InputEvent) -> void:
+	# OpenAI Codex: Handle menu dismissal before normal player input.
 	if rock_menu.visible:
 		if event.is_action_pressed("ui_cancel"):
 			_close_rock_menu()
@@ -66,6 +71,7 @@ func _input(event: InputEvent) -> void:
 		rotate_y(-event.relative.x * mouse_sensitivity)
 		head.rotate_x(-event.relative.y * mouse_sensitivity)
 		head.rotation.x = clamp(head.rotation.x, deg_to_rad(-70), deg_to_rad(70))
+	# OpenAI Codex: Check the ray on left-click and open the menu for rocks.
 	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 		ray_cast.force_raycast_update()
 		if not ray_cast.is_colliding():
@@ -80,6 +86,7 @@ func _input(event: InputEvent) -> void:
 		else:
 			print("Ray cast hit: ", collider)
 
+# OpenAI Codex: Open the rock menu and reset its scroll position.
 func _open_rock_menu() -> void:
 	rock_menu.show()
 	proceed_prompt.hide()
@@ -87,12 +94,15 @@ func _open_rock_menu() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	call_deferred("_update_proceed_prompt")
 
+# OpenAI Codex: Close the rock menu and recapture the mouse.
 func _close_rock_menu() -> void:
 	rock_menu.hide()
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
+# OpenAI Codex: Refresh the prompt when the information scrolls.
 func _on_info_scroll_changed(_value: float) -> void:
 	_update_proceed_prompt()
 
+# OpenAI Codex: Show the prompt once the end of the text is visible.
 func _update_proceed_prompt() -> void:
 	proceed_prompt.visible = rock_menu.visible and info_scroll.value >= info_scroll.max_value - info_scroll.page - 1.0
