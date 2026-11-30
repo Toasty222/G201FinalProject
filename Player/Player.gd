@@ -1,11 +1,11 @@
 extends CharacterBody3D
 class_name Player
 
-enum State {
-	GROUNDED = 0,
-	FALLING = 1,
-	JUMPING = 2
-}
+#enum State {
+	#GROUNDED = 0,
+	#FALLING = 1,
+	#JUMPING = 2
+#}
 
 @onready var head: Node3D = $Head
 @onready var camera: Camera3D = $Head/Camera
@@ -20,6 +20,10 @@ func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func _physics_process(delta: float) -> void:
+	# Able to scan a rock.
+	if ray_cast.is_colliding():
+		print(ray_cast.get_collider())
+	
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
