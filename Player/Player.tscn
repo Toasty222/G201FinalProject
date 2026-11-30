@@ -16,3 +16,32 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
 [node name="Camera" type="Camera3D" parent="Head"]
 
 [node name="RayCast" type="RayCast3D" parent="Head"]
+
+[node name="RockMenuLayer" type="CanvasLayer" parent="."]
+
+[node name="RockMenu" type="PanelContainer" parent="RockMenuLayer"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -210.0
+offset_top = -277.0
+offset_right = 210.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="RockMenuLayer/RockMenu"]
+layout_mode = 2
+
+[node name="Information" type="RichTextLabel" parent="RockMenuLayer/RockMenu/VBoxContainer"]
+custom_minimum_size = Vector2(420, 250)
+layout_mode = 2
+text = "Basalt is a mafic igneous rock that can be found deep underground. Basalt can be found in the form of pillars and contains minerals such as [placeholder]. Basalt forms from the cooling of magma underground and can be found above ground in the form of pillars due to tectonic movement.
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+
+[node name="ProceedPrompt" type="Label" parent="RockMenuLayer/RockMenu/VBoxContainer"]
+layout_mode = 2
+text = "Click to proceed."

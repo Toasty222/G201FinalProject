@@ -18,12 +18,11 @@ class_name Player
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	ray_cast.target_position = Vector3(0, 0, -3)
+	ray_cast.enabled = true
+	ray_cast.add_exception(self)
 
 func _physics_process(delta: float) -> void:
-	# Able to scan a rock.
-	if ray_cast.is_colliding():
-		print(ray_cast.get_collider())
-	
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
@@ -50,3 +49,14 @@ func _input(event: InputEvent) -> void:
 		rotate_y(-event.relative.x * mouse_sensitivity)
 		head.rotate_x(-event.relative.y * mouse_sensitivity)
 		head.rotation.x = clamp(head.rotation.x, deg_to_rad(-70), deg_to_rad(70))
+	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+		ray_cast.force_raycast_update()
+		if not ray_cast.is_colliding():
+			print("Ray cast: no hit")
+			return
+
+		var collider := ray_cast.get_collider()
+		if collider is Node:
+			print("Ray cast hit: ", collider.name, " | rock: ", collider.is_in_group("rocks"))
+		else:
+			print("Ray cast hit: ", collider)
