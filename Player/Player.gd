@@ -60,11 +60,14 @@ func _physics_process(delta: float) -> void:
 
 func _input(event: InputEvent) -> void:
 	# OpenAI Codex: Handle menu dismissal before normal player input.
+	# Edit by Toasty: Changed ui_cancel in event.is_action_pressed to exit.
+	# Edit by Toasty: Moved event.pressed annd proceed_prompt visible inside the elif.
 	if rock_menu.visible:
-		if event.is_action_pressed("ui_cancel"):
+		if event.is_action_pressed("exit"):
 			_close_rock_menu()
-		elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed and proceed_prompt.visible:
-			_close_rock_menu()
+		elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+			if event.pressed and proceed_prompt.visible:
+				_close_rock_menu()
 		return
 
 	if event is InputEventMouseMotion:
