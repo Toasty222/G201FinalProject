@@ -15,6 +15,7 @@ class_name Player
 @onready var rock_menu: PanelContainer = $RockMenuLayer/RockMenu
 @onready var information: RichTextLabel = $RockMenuLayer/RockMenu/VBoxContainer/Information
 @onready var proceed_prompt: Label = $RockMenuLayer/RockMenu/VBoxContainer/ProceedPrompt
+@onready var scan_prompt: Label = $HudLayer/ScanPrompt
 
 var info_scroll: VScrollBar
 
@@ -31,6 +32,7 @@ func _ready() -> void:
 	ray_cast.add_exception(self)
 	rock_menu.hide()
 	proceed_prompt.hide()
+	scan_prompt.hide()
 	info_scroll = information.get_v_scroll_bar()
 	info_scroll.value_changed.connect(_on_info_scroll_changed)
 	info_scroll.changed.connect(_update_proceed_prompt)
@@ -44,12 +46,6 @@ func _physics_process(delta: float) -> void:
 	# OpenAI Codex: Added the menu guard to the existing jump check.
 	if not rock_menu.visible and Input.is_action_just_pressed("jump") and is_on_floor():
 		velocity.y = jump_strength
-	
-	if not rock_menu.visible:
-		# OpenAI Codex: Toggle the headlamp during normal play.
-		if Input.is_action_pressed("flashlight"):
-			headlamp.visible = not headlamp.visible
-			return
 
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
@@ -65,6 +61,10 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 
+	# Show the scan_prompt when the player is looking at a rock.
+	var hit := ray_cast.get_collider() as Node
+	scan_prompt.visible = not rock_menu.visible and hit != null and hit.is_in_group("rocks")
+
 func _input(event: InputEvent) -> void:
 	# OpenAI Codex: Handle menu dismissal before normal player input.
 	# Edit by Toasty: Changed ui_cancel in event.is_action_pressed to exit.
@@ -76,6 +76,12 @@ func _input(event: InputEvent) -> void:
 			if event.pressed and proceed_prompt.visible:
 				_close_rock_menu()
 		return
+	# Allow the player to toggle their headlamp while not in the rock_menu
+	elif not rock_menu.visible:
+		# OpenAI Codex: Toggle the headlamp during normal play.
+		if Input.is_action_pressed("flashlight"):
+			headlamp.visible = not headlamp.visible
+			return
 
 	if event is InputEventMouseMotion:
 		rotate_y(-event.relative.x * mouse_sensitivity)

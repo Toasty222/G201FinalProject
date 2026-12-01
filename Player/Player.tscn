@@ -53,3 +53,19 @@ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
 [node name="ProceedPrompt" type="Label" parent="RockMenuLayer/RockMenu/VBoxContainer"]
 layout_mode = 2
 text = "Click to proceed."
+
+[node name="HudLayer" type="CanvasLayer" parent="."]
+
+[node name="ScanPrompt" type="Label" parent="HudLayer"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -83.5
+offset_top = -123.0
+offset_right = 83.5
+offset_bottom = -100.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Click to scan this rock"

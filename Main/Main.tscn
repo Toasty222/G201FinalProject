@@ -32,6 +32,7 @@ environment = SubResource("Environment_lxy7q")
 
 [node name="DirectionalLight" type="DirectionalLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 0.7805613, 0.6250792, 0, -0.6250792, 0.7805613, 0, 1.6748071, 1.0908909)
+light_energy = 0.5
 
 [node name="Rock" parent="." instance=ExtResource("2_83ytx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.785898, 0.6098633, -2.1642513)
