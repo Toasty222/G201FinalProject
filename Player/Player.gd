@@ -102,6 +102,8 @@ func _input(event: InputEvent) -> void:
 	if quiz_menu.visible:
 		if event.is_action_pressed("exit"):
 			_close_quiz()
+		if event.is_action_pressed("proceed"):
+			_check_answers()
 		return
 
 	# OpenAI Codex: Handle menu dismissal before normal player input.
