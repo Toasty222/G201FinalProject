@@ -1,0 +1,288 @@
+{
+  "vesicled_basalt": [
+	{
+	  "topic": "Composition",
+	  "prompt": "",
+	  "blanks": [{ "answers": [""] }]
+	},
+	{
+	  "topic": "Minerals",
+	  "prompt": "",
+	  "blanks": [{ "answers": [""] }]
+	},
+	{
+	  "topic": "USGS critical minerals",
+	  "prompt": "",
+	  "blanks": [{ "answers": [""] }]
+	},
+	{
+	  "topic": "Crystal chemistry",
+	  "prompt": "",
+	  "blanks": [{ "answers": [""] }]
+	}
+  ],
+  "granite": [
+	{
+	  "topic": "Composition",
+	  "prompt": "",
+	  "blanks": [{ "answers": [""] }]
+	},
+	{
+	  "topic": "Minerals",
+	  "prompt": "",
+	  "blanks": [{ "answers": [""] }]
+	},
+	{
+	  "topic": "USGS critical minerals",
+	  "prompt": "",
+	  "blanks": [{ "answers": [""] }]
+	},
+	{
+	  "topic": "Crystal chemistry",
+	  "prompt": "",
+	  "blanks": [{ "answers": [""] }]
+	}
+  ],
+  "andesite": [
+	{
+	  "topic": "Composition",
+	  "prompt": "",
+	  "blanks": [{ "answers": [""] }]
+	},
+	{
+	  "topic": "Minerals",
+	  "prompt": "",
+	  "blanks": [{ "answers": [""] }]
+	},
+	{
+	  "topic": "USGS critical minerals",
+	  "prompt": "",
+	  "blanks": [{ "answers": [""] }]
+	},
+	{
+	  "topic": "Crystal chemistry",
+	  "prompt": "",
+	  "blanks": [{ "answers": [""] }]
+	}
+  ],
+  "volcanic_breccia": [
+	{
+	  "topic": "Composition",
+	  "prompt": "",
+	  "blanks": [{ "answers": [""] }]
+	},
+	{
+	  "topic": "Minerals",
+	  "prompt": "",
+	  "blanks": [{ "answers": [""] }]
+	},
+	{
+	  "topic": "USGS critical minerals",
+	  "prompt": "",
+	  "blanks": [{ "answers": [""] }]
+	},
+	{
+	  "topic": "Crystal chemistry",
+	  "prompt": "",
+	  "blanks": [{ "answers": [""] }]
+	}
+  ],
+  "tuff": [
+	{
+	  "topic": "Composition",
+	  "prompt": "",
+	  "blanks": [{ "answers": [""] }]
+	},
+	{
+	  "topic": "Minerals",
+	  "prompt": "",
+	  "blanks": [{ "answers": [""] }]
+	},
+	{
+	  "topic": "USGS critical minerals",
+	  "prompt": "",
+	  "blanks": [{ "answers": [""] }]
+	},
+	{
+	  "topic": "Crystal chemistry",
+	  "prompt": "",
+	  "blanks": [{ "answers": [""] }]
+	}
+  ],
+  "diorite": [
+	{
+	  "topic": "Composition",
+	  "prompt": "",
+	  "blanks": [{ "answers": [""] }]
+	},
+	{
+	  "topic": "Minerals",
+	  "prompt": "",
+	  "blanks": [{ "answers": [""] }]
+	},
+	{
+	  "topic": "USGS critical minerals",
+	  "prompt": "",
+	  "blanks": [{ "answers": [""] }]
+	},
+	{
+	  "topic": "Crystal chemistry",
+	  "prompt": "",
+	  "blanks": [{ "answers": [""] }]
+	}
+  ],
+  "scoria": [
+	{
+	  "topic": "Composition",
+	  "prompt": "____ is a secondary mineral found in scoria.",
+	  "blanks": [{ "answers": ["plagioclase", "amphibole"] }]
+	},
+	{
+	  "topic": "Minerals",
+	  "prompt": "",
+	  "blanks": [{ "answers": [""] }]
+	},
+	{
+	  "topic": "USGS critical minerals",
+	  "prompt": "",
+	  "blanks": [{ "answers": [""] }]
+	},
+	{
+	  "topic": "Crystal chemistry",
+	  "prompt": "",
+	  "blanks": [{ "answers": [""] }]
+	}
+  ],
+  "granodiorite": [
+	{
+	  "topic": "Composition",
+	  "prompt": "",
+	  "blanks": [{ "answers": [""] }]
+	},
+	{
+	  "topic": "Minerals",
+	  "prompt": "",
+	  "blanks": [{ "answers": [""] }]
+	},
+	{
+	  "topic": "USGS critical minerals",
+	  "prompt": "",
+	  "blanks": [{ "answers": [""] }]
+	},
+	{
+	  "topic": "Crystal chemistry",
+	  "prompt": "",
+	  "blanks": [{ "answers": [""] }]
+	}
+  ],
+  "rhyolite": [
+	{
+	  "topic": "Composition",
+	  "prompt": "",
+	  "blanks": [{ "answers": [""] }]
+	},
+	{
+	  "topic": "Minerals",
+	  "prompt": "",
+	  "blanks": [{ "answers": [""] }]
+	},
+	{
+	  "topic": "USGS critical minerals",
+	  "prompt": "",
+	  "blanks": [{ "answers": [""] }]
+	},
+	{
+	  "topic": "Crystal chemistry",
+	  "prompt": "",
+	  "blanks": [{ "answers": [""] }]
+	}
+  ],
+  "obsidian": [
+	{
+	  "topic": "Composition",
+	  "prompt": "",
+	  "blanks": [{ "answers": [""] }]
+	},
+	{
+	  "topic": "Minerals",
+	  "prompt": "",
+	  "blanks": [{ "answers": [""] }]
+	},
+	{
+	  "topic": "USGS critical minerals",
+	  "prompt": "",
+	  "blanks": [{ "answers": [""] }]
+	},
+	{
+	  "topic": "Crystal chemistry",
+	  "prompt": "",
+	  "blanks": [{ "answers": [""] }]
+	}
+  ],
+  "porphyritic_andesite": [
+	{
+	  "topic": "Composition",
+	  "prompt": "",
+	  "blanks": [{ "answers": [""] }]
+	},
+	{
+	  "topic": "Minerals",
+	  "prompt": "",
+	  "blanks": [{ "answers": [""] }]
+	},
+	{
+	  "topic": "USGS critical minerals",
+	  "prompt": "",
+	  "blanks": [{ "answers": [""] }]
+	},
+	{
+	  "topic": "Crystal chemistry",
+	  "prompt": "",
+	  "blanks": [{ "answers": [""] }]
+	}
+  ],
+  "pumice": [
+	{
+	  "topic": "Composition",
+	  "prompt": "",
+	  "blanks": [{ "answers": [""] }]
+	},
+	{
+	  "topic": "Minerals",
+	  "prompt": "",
+	  "blanks": [{ "answers": [""] }]
+	},
+	{
+	  "topic": "USGS critical minerals",
+	  "prompt": "",
+	  "blanks": [{ "answers": [""] }]
+	},
+	{
+	  "topic": "Crystal chemistry",
+	  "prompt": "",
+	  "blanks": [{ "answers": [""] }]
+	}
+  ],
+  "basalt": [
+	{
+	  "topic": "Composition",
+	  "prompt": "",
+	  "blanks": [{ "answers": [""] }]
+	},
+	{
+	  "topic": "Minerals",
+	  "prompt": "",
+	  "blanks": [{ "answers": [""] }]
+	},
+	{
+	  "topic": "USGS critical minerals",
+	  "prompt": "",
+	  "blanks": [{ "answers": [""] }]
+	},
+	{
+	  "topic": "Crystal chemistry",
+	  "prompt": "",
+	  "blanks": [{ "answers": [""] }]
+	}
+  ]
+}
