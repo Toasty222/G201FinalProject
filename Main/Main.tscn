@@ -1,6 +1,6 @@
 [gd_scene load_steps=7 format=3 uid="uid://nmiypatcu4yq"]
 
-[ext_resource type="PackedScene" uid="uid://d2ybbiiou8gv1" path="res://Player/Player.tscn" id="1_lxy7q"]
+[ext_resource type="PackedScene" uid="uid://2jkhwtwtbfrr" path="res://Player/Player.tscn" id="1_lxy7q"]
 [ext_resource type="PackedScene" uid="uid://baorl0uxwqxaq" path="res://Rock/Rock.tscn" id="2_83ytx"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_2degd"]

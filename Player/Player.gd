@@ -10,6 +10,7 @@ class_name Player
 @onready var head: Node3D = $Head
 @onready var camera: Camera3D = $Head/Camera
 @onready var ray_cast: RayCast3D = $Head/RayCast
+@onready var headlamp: SpotLight3D = $Head/Camera/Headlamp
 # OpenAI Codex: Rock menu references and scroll state.
 @onready var rock_menu: PanelContainer = $RockMenuLayer/RockMenu
 @onready var information: RichTextLabel = $RockMenuLayer/RockMenu/VBoxContainer/Information
@@ -43,6 +44,12 @@ func _physics_process(delta: float) -> void:
 	# OpenAI Codex: Added the menu guard to the existing jump check.
 	if not rock_menu.visible and Input.is_action_just_pressed("jump") and is_on_floor():
 		velocity.y = jump_strength
+	
+	if not rock_menu.visible:
+		# OpenAI Codex: Toggle the headlamp during normal play.
+		if Input.is_action_pressed("flashlight"):
+			headlamp.visible = not headlamp.visible
+			return
 
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
