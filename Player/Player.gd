@@ -86,6 +86,8 @@ func _input(event: InputEvent) -> void:
 			if event.pressed and proceed_prompt.visible:
 				_close_rock_menu()
 		return
+	if event.is_action_pressed("quit_game"):
+		get_tree().quit()
 
 	# OpenAI Codex: Toggle the headlamp once for each flashlight key press.
 	if event.is_action_pressed("flashlight"):

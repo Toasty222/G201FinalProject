@@ -1,4 +1,4 @@
-vesicled_basalt;Vesicled Basalt is...
+vesicled_basalt;Vesicled Basalt gets its vesicles from air bubbles in magma as it approaches the surface.
 granite;Granite forms intrusively and has a rough texture.
 andesite;Andesite is intermediate and phaneritic.
 volcanic_breccia;Volcanic breccia can be found at the bottom of cliffsides.
@@ -8,6 +8,6 @@ scoria;Scoria is a pyroclastic, vesicled igneous rock and it can be red or gray.
 granodiorite;Granodiorite is felsic and phaneritic.
 rhyolite;Rhyolite is felsic and aphanitic.
 obsidian;Obsidian is extrusive and cools quickly.\nIt is also glassy in texture and felsic.
-porphyritic_andesite;Porphyritic andesite is...
+porphyritic_andesite;Porphyritic andesite is intermediate felsic.
 pumice;Pumice is vesicled and pyroclastic.
 basalt;Basalt is a mafic, aphanitic igneous rock that can be found deep underground.\nBasalt can be found in the form of pillars and contains minerals such as iron and magnesium.\nBasalt forms from the cooling of magma underground and can be found above ground in the form of pillars due to tectonic movement.
