@@ -51,8 +51,8 @@
 		},
 		{
 			"topic": "Minerals",
-			"prompt": "",
-			"blanks": [{ "answers": [""] }]
+			"prompt": "Andesite is rich in minerals such as ____.",
+			"blanks": [{ "answers": ["feldspar", "pyroxene"] }]
 		},
 		{
 			"topic": "USGS critical minerals",
