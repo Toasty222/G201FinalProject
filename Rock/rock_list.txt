@@ -7,7 +7,7 @@ diorite;
 scoria;
 granodiorite;
 rhyolite;
-obsidian;
+obsidian;Text about obsidian.\nSecond paragraph about obsidian.
 porphyritic_andesite;
 pumice;
-basalt;
+basalt;Basalt is a mafic igneous rock that can be found deep underground. Basalt can be found in the form of pillars and contains minerals such as [placeholder]. Basalt forms from the cooling of magma underground and can be found above ground in the form of pillars due to tectonic movement.

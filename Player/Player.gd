@@ -10,14 +10,16 @@ class_name Player
 @onready var head: Node3D = $Head
 @onready var camera: Camera3D = $Head/Camera
 @onready var ray_cast: RayCast3D = $Head/RayCast
+# OpenAI Codex: References for the headlamp, rock menu, and scan prompt.
 @onready var headlamp: SpotLight3D = $Head/Camera/Headlamp
-# OpenAI Codex: Rock menu references and scroll state.
 @onready var rock_menu: PanelContainer = $RockMenuLayer/RockMenu
 @onready var information: RichTextLabel = $RockMenuLayer/RockMenu/VBoxContainer/Information
 @onready var proceed_prompt: Label = $RockMenuLayer/RockMenu/VBoxContainer/ProceedPrompt
 @onready var scan_prompt: Label = $HudLayer/ScanPrompt
 
 var info_scroll: VScrollBar
+# OpenAI Codex: Store the descriptions from rock_list.txt by rock ID.
+var rock_text: Dictionary = {}
 
 @export var jump_strength = 5
 @export var movement_speed = 6.0
@@ -36,6 +38,8 @@ func _ready() -> void:
 	info_scroll = information.get_v_scroll_bar()
 	info_scroll.value_changed.connect(_on_info_scroll_changed)
 	info_scroll.changed.connect(_update_proceed_prompt)
+	# OpenAI Codex: Read the rock descriptions once when the player starts.
+	_load_rock_text()
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
@@ -43,14 +47,17 @@ func _physics_process(delta: float) -> void:
 		velocity += get_gravity() * delta
 
 	# Handle jump.
-	# OpenAI Codex: Added the menu guard to the existing jump check.
-	if not rock_menu.visible and Input.is_action_just_pressed("jump") and is_on_floor():
-		velocity.y = jump_strength
+	# OpenAI Codex: Ignore jump input while the rock menu is open.
+	if not rock_menu.visible:
+		if Input.is_action_just_pressed("jump") and is_on_floor():
+			velocity.y = jump_strength
 
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
-	# OpenAI Codex: Added the menu guard to the existing movement input.
-	var input_dir := Vector2.ZERO if rock_menu.visible else Input.get_vector("left", "right", "forward", "backward")
+	# OpenAI Codex: Ignore movement input while the rock menu is open.
+	var input_dir := Vector2.ZERO
+	if not rock_menu.visible:
+		input_dir = Input.get_vector("left", "right", "forward", "backward")
 	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 	if direction:
 		velocity.x = direction.x * movement_speed
@@ -61,9 +68,12 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 
-	# Show the scan_prompt when the player is looking at a rock.
+	# OpenAI Codex: Show the scan prompt while looking at a rock.
 	var hit := ray_cast.get_collider() as Node
-	scan_prompt.visible = not rock_menu.visible and hit != null and hit.is_in_group("rocks")
+	if not rock_menu.visible and hit != null and hit.is_in_group("rocks"):
+		scan_prompt.show()
+	else:
+		scan_prompt.hide()
 
 func _input(event: InputEvent) -> void:
 	# OpenAI Codex: Handle menu dismissal before normal player input.
@@ -76,31 +86,35 @@ func _input(event: InputEvent) -> void:
 			if event.pressed and proceed_prompt.visible:
 				_close_rock_menu()
 		return
-	# Allow the player to toggle their headlamp while not in the rock_menu
-	elif not rock_menu.visible:
-		# OpenAI Codex: Toggle the headlamp during normal play.
-		if Input.is_action_pressed("flashlight"):
-			headlamp.visible = not headlamp.visible
-			return
+
+	# OpenAI Codex: Toggle the headlamp once for each flashlight key press.
+	if event.is_action_pressed("flashlight"):
+		headlamp.visible = not headlamp.visible
+		return
 
 	if event is InputEventMouseMotion:
 		rotate_y(-event.relative.x * mouse_sensitivity)
 		head.rotate_x(-event.relative.y * mouse_sensitivity)
 		head.rotation.x = clamp(head.rotation.x, deg_to_rad(-70), deg_to_rad(70))
 	# OpenAI Codex: Check the ray on left-click and open the menu for rocks.
-	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-		ray_cast.force_raycast_update()
-		if not ray_cast.is_colliding():
-			print("Ray cast: no hit")
-			return
+	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		if event.pressed:
+			ray_cast.force_raycast_update()
+			if not ray_cast.is_colliding():
+				print("Ray cast: no hit")
+				return
 
-		var collider := ray_cast.get_collider()
-		if collider is Node:
-			print("Ray cast hit: ", collider.name, " | rock: ", collider.is_in_group("rocks"))
-			if collider.is_in_group("rocks"):
-				_open_rock_menu()
-		else:
-			print("Ray cast hit: ", collider)
+			var collider := ray_cast.get_collider()
+			if collider is Node:
+				print("Ray cast hit: ", collider.name, " | rock: ", collider.is_in_group("rocks"))
+				if collider.is_in_group("rocks"):
+					# OpenAI Codex: Show the description for the scanned rock ID.
+					var rock := collider as Rock
+					if rock != null:
+						information.text = str(rock_text.get(rock.rock_id, "No information for this rock yet."))
+						_open_rock_menu()
+			else:
+				print("Ray cast hit: ", collider)
 
 # OpenAI Codex: Open the rock menu and reset its scroll position.
 func _open_rock_menu() -> void:
@@ -121,4 +135,30 @@ func _on_info_scroll_changed(_value: float) -> void:
 
 # OpenAI Codex: Show the prompt once the end of the text is visible.
 func _update_proceed_prompt() -> void:
-	proceed_prompt.visible = rock_menu.visible and info_scroll.value >= info_scroll.max_value - info_scroll.page - 1.0
+	if rock_menu.visible and info_scroll.value >= info_scroll.max_value - info_scroll.page - 1.0:
+		proceed_prompt.show()
+	else:
+		proceed_prompt.hide()
+
+# OpenAI Codex: Load rock IDs and descriptions from rock_list.txt.
+func _load_rock_text() -> void:
+	var file := FileAccess.open("res://Rock/rock_list.txt", FileAccess.READ)
+	if file == null:
+		push_error("Could not read rock_list.txt")
+		return
+
+	while not file.eof_reached():
+		var line := file.get_line().strip_edges()
+		if line.is_empty() or line.begins_with("#"):
+			continue
+
+		var fields := line.split(";", true, 1)
+		if fields.size() != 2:
+			continue
+
+		var rock_id := fields[0].strip_edges()
+		var description := fields[1].strip_edges()
+		if rock_id.is_empty() or description.is_empty():
+			continue
+
+		rock_text[rock_id] = description.replace("\\n", "\n")

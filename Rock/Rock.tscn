@@ -1,4 +1,6 @@
-[gd_scene load_steps=4 format=3 uid="uid://baorl0uxwqxaq"]
+[gd_scene load_steps=5 format=3 uid="uid://baorl0uxwqxaq"]
+
+[ext_resource type="Script" uid="uid://dy1ktwewdsgf4" path="res://Rock/Rock.gd" id="1_wuppp"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_saupe"]
 
@@ -8,6 +10,7 @@
 albedo_color = Color(1, 0, 1, 1)
 
 [node name="Rock" type="RigidBody3D" groups=["rocks"]]
+script = ExtResource("1_wuppp")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 shape = SubResource("BoxShape3D_saupe")

@@ -38,8 +38,7 @@ layout_mode = 2
 [node name="Information" type="RichTextLabel" parent="RockMenuLayer/RockMenu/VBoxContainer"]
 custom_minimum_size = Vector2(0, 250)
 layout_mode = 2
-text = "Basalt is a mafic igneous rock that can be found deep underground. Basalt can be found in the form of pillars and contains minerals such as [placeholder]. Basalt forms from the cooling of magma underground and can be found above ground in the form of pillars due to tectonic movement.
-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+text = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
