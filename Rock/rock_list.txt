@@ -1,13 +1,13 @@
-vesicled_basalt;
-granite;
-andesite;
-volcanic_breccia;
-tuff;
-diorite;
-scoria;
-granodiorite;
-rhyolite;
-obsidian;Text about obsidian.\nSecond paragraph about obsidian.
-porphyritic_andesite;
-pumice;
-basalt;Basalt is a mafic igneous rock that can be found deep underground. Basalt can be found in the form of pillars and contains minerals such as [placeholder]. Basalt forms from the cooling of magma underground and can be found above ground in the form of pillars due to tectonic movement.
+vesicled_basalt;Vesicled Basalt is...
+granite;Granite forms intrusively and has a rough texture.
+andesite;Andesite is intermediate and phaneritic.
+volcanic_breccia;Volcanic breccia can be found at the bottom of cliffsides.
+tuff;Tuff can be mafic to felsic.
+diorite;Diorite is intermediate and phaneritic.
+scoria;Scoria is a pyroclastic, vesicled igneous rock and it can be red or gray.\nScoria is mafic to intermediate-mafic.
+granodiorite;Granodiorite is felsic and phaneritic.
+rhyolite;Rhyolite is felsic and aphanitic.
+obsidian;Obsidian is extrusive and cools quickly.\nIt is also glassy in texture and felsic.
+porphyritic_andesite;Porphyritic andesite is...
+pumice;Pumice is vesicled and pyroclastic.
+basalt;Basalt is a mafic, aphanitic igneous rock that can be found deep underground.\nBasalt can be found in the form of pillars and contains minerals such as iron and magnesium.\nBasalt forms from the cooling of magma underground and can be found above ground in the form of pillars due to tectonic movement.

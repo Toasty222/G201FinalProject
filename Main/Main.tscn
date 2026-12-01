@@ -1,18 +1,19 @@
 [gd_scene load_steps=7 format=3 uid="uid://nmiypatcu4yq"]
 
+[ext_resource type="Script" uid="uid://dsx0y7valo2c4" path="res://Main/Main.gd" id="1_amygn"]
 [ext_resource type="PackedScene" uid="uid://2jkhwtwtbfrr" path="res://Player/Player.tscn" id="1_lxy7q"]
-[ext_resource type="PackedScene" uid="uid://baorl0uxwqxaq" path="res://Rock/Rock.tscn" id="2_83ytx"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_2degd"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_lxy7q"]
-size = Vector3(5.491211, 0.21972656, 6.8115234)
+size = Vector3(7.293213, 0.21972656, 9.003906)
 
 [sub_resource type="BoxMesh" id="BoxMesh_2degd"]
 
 [sub_resource type="Environment" id="Environment_lxy7q"]
 
 [node name="Main" type="Node"]
+script = ExtResource("1_amygn")
 
 [node name="StaticBody" type="StaticBody3D" parent="."]
 physics_material_override = SubResource("PhysicsMaterial_2degd")
@@ -21,7 +22,7 @@ physics_material_override = SubResource("PhysicsMaterial_2degd")
 shape = SubResource("BoxShape3D_lxy7q")
 
 [node name="MeshInstance" type="MeshInstance3D" parent="StaticBody"]
-transform = Transform3D(5.4162397, 0, 0, 0, 0.2230354, 0, 0, 0, 6.714497, 0, 0, 0)
+transform = Transform3D(7.26, 0, 0, 0, 0.299, 0, 0, 0, 9, 0, 0, 0)
 mesh = SubResource("BoxMesh_2degd")
 
 [node name="Player" parent="." instance=ExtResource("1_lxy7q")]
@@ -33,6 +34,3 @@ environment = SubResource("Environment_lxy7q")
 [node name="DirectionalLight" type="DirectionalLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 0.7805613, 0.6250792, 0, -0.6250792, 0.7805613, 0, 1.6748071, 1.0908909)
 light_energy = 0.5
-
-[node name="Rock" parent="." instance=ExtResource("2_83ytx")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.785898, 0.6098633, -2.1642513)

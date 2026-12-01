@@ -51,6 +51,7 @@ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
 
 [node name="ProceedPrompt" type="Label" parent="RockMenuLayer/RockMenu/VBoxContainer"]
 layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 0, 1)
 text = "Click to proceed."
 
 [node name="HudLayer" type="CanvasLayer" parent="."]

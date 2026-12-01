@@ -106,7 +106,7 @@ func _input(event: InputEvent) -> void:
 
 			var collider := ray_cast.get_collider()
 			if collider is Node:
-				print("Ray cast hit: ", collider.name, " | rock: ", collider.is_in_group("rocks"))
+				#print("Ray cast hit: ", collider.name, " | rock: ", collider.is_in_group("rocks"))
 				if collider.is_in_group("rocks"):
 					# OpenAI Codex: Show the description for the scanned rock ID.
 					var rock := collider as Rock
