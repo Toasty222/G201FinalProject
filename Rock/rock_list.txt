@@ -1,7 +1,7 @@
-vesicled_basalt;Vesicled Basalt gets its vesicles from air bubbles in magma as it approaches the surface.
+vesicled_basalt;Vesicled Basalt gets its vesicles from air bubbles in magma as it approaches the surface.\nThis rock can be gray.
 granite;Granite forms intrusively and has a rough texture.
 andesite;Andesite is intermediate and phaneritic.
-volcanic_breccia;Volcanic breccia can be found at the bottom of cliffsides.
+volcanic_breccia;Volcanic breccia can be found at the bottom of cliffsides.\nThis rock is felsic and aphanitic.
 tuff;Tuff can be mafic to felsic.
 diorite;Diorite is intermediate and phaneritic.
 scoria;Scoria is a pyroclastic, vesicled igneous rock and it can be red or gray.\nScoria is mafic to intermediate-mafic.

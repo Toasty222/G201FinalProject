@@ -249,8 +249,8 @@
 		},
 		{
 			"topic": "Minerals",
-			"prompt": "",
-			"blanks": [{ "answers": [""] }]
+			"prompt": "One prominent mineral in pumice is ____.",
+			"blanks": [{ "answers": ["quartz"] }]
 		},
 		{
 			"topic": "USGS critical minerals",
@@ -262,8 +262,12 @@
 		},
 		{
 			"topic": "Crystal chemistry",
-			"prompt": "",
-			"blanks": [{ "answers": [""] }]
+			"prompt": "The chemical formula for quartz is ____.",
+			"blanks": [
+				{ "answers": ["SiO2"],
+					"case_sensitive": true
+				}
+			]
 		}
 	],
 	"basalt": [
