@@ -1,11 +1,11 @@
 extends CharacterBody3D
 class_name Player
 
-#enum State {
-	#GROUNDED = 0,
-	#FALLING = 1,
-	#JUMPING = 2
-#}
+enum State {
+	EXPLORING = 0,
+	SCANNING = 1,
+	ANALYZING = 2
+}
 
 @onready var head: Node3D = $Head
 @onready var camera: Camera3D = $Head/Camera
@@ -41,6 +41,7 @@ const QUIZ_BLANK_MARKER: String = "____"
 @export var movement_speed = 6.0
 @export var mouse_sensitivity = 0.004
 @export var camera_fov = 75.0 # degrees
+@export var current_state = State.EXPLORING
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -62,6 +63,7 @@ func _ready() -> void:
 	check_button.pressed.connect(_check_answers)
 	next_button.pressed.connect(_next_question)
 	close_button.pressed.connect(_close_quiz)
+	current_state = State.EXPLORING
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
@@ -78,7 +80,7 @@ func _physics_process(delta: float) -> void:
 	# As good practice, you should replace UI actions with custom gameplay actions.
 	# OpenAI Codex: Ignore movement input while either rock panel is open.
 	var input_dir := Vector2.ZERO
-	if not rock_menu.visible and not quiz_menu.visible:
+	if current_state == State.EXPLORING:#rock_menu.visible and not quiz_menu.visible:
 		input_dir = Input.get_vector("left", "right", "forward", "backward")
 	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 	if direction:
@@ -96,6 +98,15 @@ func _physics_process(delta: float) -> void:
 		scan_prompt.show()
 	else:
 		scan_prompt.hide()
+
+#NOTE: Use this to debug which state the player is in.
+	#match current_state:
+		#0:
+			#print("EXPLORING")
+		#1:
+			#print("SCANNING")
+		#2:
+			#print("ANALYZING")
 
 func _input(event: InputEvent) -> void:
 	# OpenAI Codex: Keep the quiz open while typing, and close it with Exit.
@@ -148,6 +159,7 @@ func _input(event: InputEvent) -> void:
 						selected_rock_id = rock.rock_id
 						information.text = str(rock_text.get(rock.rock_id, "No information for this rock yet."))
 						_open_rock_menu()
+						current_state = State.SCANNING
 			else:
 				print("Ray cast hit: ", collider)
 
@@ -163,6 +175,7 @@ func _open_rock_menu() -> void:
 func _close_rock_menu() -> void:
 	rock_menu.hide()
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	current_state = State.EXPLORING
 
 # OpenAI Codex: Replace the rock description with this rock's questions.
 func _open_quiz() -> void:
@@ -171,11 +184,13 @@ func _open_quiz() -> void:
 	current_questions = rock_questions.get(selected_rock_id, [])
 	current_question_index = 0
 	_show_question()
+	current_state = State.ANALYZING
 
 # OpenAI Codex: Return to the game when the player closes or finishes the quiz.
 func _close_quiz() -> void:
 	quiz_menu.hide()
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	current_state = State.EXPLORING
 
 # OpenAI Codex: Build the prompt and answer boxes for the current question.
 func _show_question() -> void:
