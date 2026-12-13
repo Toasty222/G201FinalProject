@@ -245,7 +245,7 @@
 		{
 			"topic": "Composition",
 			"prompt": "Pumice is primarily composed of ____",
-			"blanks": [{ "answers": ["volcanic glass"] }]
+			"blanks": [{ "answers": ["volcanic glass", "volcanic foam"] }]
 		},
 		{
 			"topic": "Minerals",
@@ -277,7 +277,6 @@
 			"blanks": [
 				{ "answers": ["plagioclase"] },
 				{ "answers": ["pyroxene"] }
-				
 			]
 		},
 		{
