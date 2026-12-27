@@ -1,0 +1,8 @@
+[mcp_servers.redot]
+command = "/home/toasty/.apps/redot.linuxbsd.editor.x86_64"
+args = [
+    "--headless",
+    "--mcp-server",
+    "--path",
+    "/home/toasty/PCC/0 PreviousTerms/Fall2026/G201/FinalProject/Game/Code"
+]

@@ -1,298 +1,396 @@
 {
-	"vesicled_basalt": [
+	"basalt": [
 		{
 			"topic": "Composition",
-			"prompt": "",
-			"blanks": [{ "answers": [""] }]
+			"prompt": "Rapid cooling gave this mafic lava a fine-grained or ____ texture.",
+			"blanks": [
+				{ "answers": ["aphanitic"] }
+			]
 		},
 		{
 			"topic": "Minerals",
-			"prompt": "",
-			"blanks": [{ "answers": [""] }]
+			"prompt": "Basalt’s main minerals are ____ feldspar and the chain silicate ____.",
+			"blanks": [
+				{ "answers": ["plagioclase", "plagioclase feldspar"] },
+				{ "answers": ["pyroxene"] }
+			]
 		},
 		{
-			"topic": "USGS critical minerals",
-			"prompt": "",
-			"blanks": [{ "answers": [""] }]
+			"topic": "Lava tubes",
+			"prompt": "What flowed out from under the solid roof to leave this cave? ____",
+			"blanks": [
+				{ "answers": ["lava", "hot lava", "basaltic lava", "molten lava"] }
+			]
 		},
 		{
 			"topic": "Crystal chemistry",
-			"prompt": "",
-			"blanks": [{ "answers": [""] }]
+			"prompt": "In pyroxene, silicate tetrahedra link into single ____. The light alloy metal Mg is ____.",
+			"blanks": [
+				{ "answers": ["chains", "chain"] },
+				{ "answers": ["magnesium"] }
+			]
+		}
+	],
+	"vesicled_basalt": [
+		{
+			"topic": "Texture",
+			"prompt": "The holes left when gas bubbles are trapped in lava are called ____.",
+			"blanks": [
+				{ "answers": ["vesicles", "vesicle"] }
+			]
+		},
+		{
+			"topic": "Volcanism",
+			"prompt": "As magma rises, ____ falls and dissolved gases form bubbles.",
+			"blanks": [
+				{ "answers": ["pressure", "confining pressure"] }
+			]
+		},
+		{
+			"topic": "Minerals",
+			"prompt": "The calcium-rich end of the plagioclase series is ____.",
+			"blanks": [
+				{ "answers": ["anorthite"] }
+			]
+		},
+		{
+			"topic": "Crystal chemistry",
+			"prompt": "When calcium replaces sodium, more ____ replaces silicon to balance charge.",
+			"blanks": [
+				{ "answers": ["aluminum", "aluminium", "Al"] }
+			]
 		}
 	],
 	"granite": [
 		{
 			"topic": "Composition",
-			"prompt": "",
-			"blanks": [{ "answers": [""] }]
+			"prompt": "Granite is felsic and cooled underground. Its visible crystals give it a ____ texture.",
+			"blanks": [
+				{ "answers": ["phaneritic", "coarse", "coarse grained", "coarse-grained"] }
+			]
 		},
 		{
 			"topic": "Minerals",
-			"prompt": "",
-			"blanks": [{ "answers": [""] }]
+			"prompt": "Which mica forms black flecks in this sample? ____",
+			"blanks": [
+				{ "answers": ["biotite", "biotite mica"] }
+			]
 		},
 		{
 			"topic": "USGS critical minerals",
-			"prompt": "",
-			"blanks": [{ "answers": [""] }]
+			"prompt": "The potassium commodity used to make fertilizers is ____.",
+			"blanks": [
+				{ "answers": ["potash"] }
+			]
 		},
 		{
 			"topic": "Crystal chemistry",
-			"prompt": "",
-			"blanks": [{ "answers": [""] }]
+			"prompt": "Write the formula for potassium feldspar, using digits and exact capitals. ____",
+			"blanks": [
+				{ "answers": ["KAlSi3O8", "KAlSi₃O₈"], "case_sensitive": true }
+			]
 		}
 	],
 	"andesite": [
 		{
 			"topic": "Composition",
-			"prompt": "",
-			"blanks": [{ "answers": [""] }]
+			"prompt": "Between mafic and felsic lies the ____ composition of andesite.",
+			"blanks": [
+				{ "answers": ["intermediate"] }
+			]
 		},
 		{
 			"topic": "Minerals",
 			"prompt": "Andesite is rich in minerals such as ____.",
-			"blanks": [{ "answers": ["feldspar", "pyroxene"] }]
+			"blanks": [
+				{ "answers": ["feldspar", "pyroxene", "plagioclase", "plagioclase feldspar"] }
+			]
 		},
 		{
-			"topic": "USGS critical minerals",
-			"prompt": "",
-			"blanks": [{ "answers": [""] }]
+			"topic": "Plate tectonics",
+			"prompt": "At a subduction zone, ____ released from the sinking plate helps the mantle melt.",
+			"blanks": [
+				{ "answers": ["water", "H2O", "water vapor", "water vapour"] }
+			]
 		},
 		{
-			"topic": "Crystal chemistry",
-			"prompt": "",
-			"blanks": [{ "answers": [""] }]
+			"topic": "Oregon mineral records",
+			"prompt": "Which battery metal was mined alongside copper at the Standard Mine? ____",
+			"blanks": [
+				{ "answers": ["cobalt", "Co"] }
+			]
 		}
 	],
 	"volcanic_breccia": [
 		{
-			"topic": "Composition",
-			"prompt": "",
-			"blanks": [{ "answers": [""] }]
+			"topic": "Texture",
+			"prompt": "What shape are the large fragments in this breccia? ____",
+			"blanks": [
+				{ "answers": ["angular", "jagged", "sharp", "sharp-edged"] }
+			]
+		},
+		{
+			"topic": "Volcanism",
+			"prompt": "Debris blasted out during an eruption is called ____ material.",
+			"blanks": [
+				{ "answers": ["pyroclastic"] }
+			]
 		},
 		{
 			"topic": "Minerals",
-			"prompt": "",
-			"blanks": [{ "answers": [""] }]
-		},
-		{
-			"topic": "USGS critical minerals",
-			"prompt": "",
-			"blanks": [{ "answers": [""] }]
+			"prompt": "Which mineral group occurs in these pink and white fragments? ____",
+			"blanks": [
+				{ "answers": ["feldspar", "feldspars"] }
+			]
 		},
 		{
 			"topic": "Crystal chemistry",
-			"prompt": "",
-			"blanks": [{ "answers": [""] }]
+			"prompt": "Which element links adjacent tetrahedra in feldspar’s framework? ____",
+			"blanks": [
+				{ "answers": ["oxygen", "O"] }
+			]
 		}
 	],
 	"tuff": [
 		{
 			"topic": "Composition",
-			"prompt": "",
-			"blanks": [{ "answers": [""] }]
+			"prompt": "This pale sample is felsic. A dark, magnesium-rich tuff could be ____.",
+			"blanks": [
+				{ "answers": ["mafic"] }
+			]
 		},
 		{
-			"topic": "Minerals",
-			"prompt": "",
-			"blanks": [{ "answers": [""] }]
+			"topic": "Volcanism",
+			"prompt": "Tuff consists mostly of consolidated volcanic ____.",
+			"blanks": [
+				{ "answers": ["ash", "volcanic ash"] }
+			]
 		},
 		{
 			"topic": "USGS critical minerals",
-			"prompt": "",
-			"blanks": [{ "answers": [""] }]
+			"prompt": "Which element in silica is used to make computer chips? ____",
+			"blanks": [
+				{ "answers": ["silicon", "Si"] }
+			]
 		},
 		{
 			"topic": "Crystal chemistry",
-			"prompt": "",
-			"blanks": [{ "answers": [""] }]
+			"prompt": "Which lacks a repeating crystal structure, feldspar or glass? ____",
+			"blanks": [
+				{ "answers": ["glass", "volcanic glass"] }
+			]
 		}
 	],
 	"diorite": [
 		{
 			"topic": "Composition",
-			"prompt": "",
-			"blanks": [{ "answers": [""] }]
+			"prompt": "Like andesite, diorite has an ____ composition.",
+			"blanks": [
+				{ "answers": ["intermediate"] }
+			]
 		},
 		{
 			"topic": "Minerals",
-			"prompt": "",
-			"blanks": [{ "answers": [""] }]
+			"prompt": "Which white feldspar stands out against the dark amphibole? ____",
+			"blanks": [
+				{ "answers": ["plagioclase", "plagioclase feldspar"] }
+			]
 		},
 		{
-			"topic": "USGS critical minerals",
-			"prompt": "",
-			"blanks": [{ "answers": [""] }]
+			"topic": "Earth’s interior",
+			"prompt": "Diorite cools in the ____ above the mostly solid ____.",
+			"blanks": [
+				{ "answers": ["crust", "earth's crust", "earth’s crust"] },
+				{ "answers": ["mantle", "upper mantle"] }
+			]
 		},
 		{
 			"topic": "Crystal chemistry",
-			"prompt": "",
-			"blanks": [{ "answers": [""] }]
+			"prompt": "Amphibole has ____ chains of tetrahedra and pyroxene has single chains.",
+			"blanks": [
+				{ "answers": ["double", "two", "paired"] }
+			]
 		}
 	],
 	"scoria": [
 		{
-			"topic": "Composition",
-			"prompt": "",
-			"blanks": [{ "answers": [""] }]
+			"topic": "Texture",
+			"prompt": "Scoria has holes from gas bubbles. This texture is called ____.",
+			"blanks": [
+				{ "answers": ["vesicular", "vesicled"] }
+			]
 		},
 		{
 			"topic": "Minerals",
-			"prompt": "____ is a secondary mineral found in scoria.",
-			"blanks": [{ "answers": ["plagioclase", "amphibole", "pyroxene", "magnetite", "hematite", "olivine"] }]
+			"prompt": "Name one of the six minerals that can occur in scoria. ____",
+			"blanks": [
+				{ "answers": ["plagioclase", "plagioclase feldspar", "amphibole", "pyroxene", "magnetite", "hematite", "olivine"] }
+			]
 		},
 		{
-			"topic": "USGS critical minerals",
-			"prompt": "",
-			"blanks": [{ "answers": [""] }]
+			"topic": "Oxidation",
+			"prompt": "Which red iron oxide can help explain this specimen’s color? ____",
+			"blanks": [
+				{ "answers": ["hematite", "haematite", "Fe2O3"] }
+			]
 		},
 		{
 			"topic": "Crystal chemistry",
-			"prompt": "",
-			"blanks": [{ "answers": [""] }]
+			"prompt": "Olivine has separate tetrahedra. The term for this arrangement is ____ tetrahedra.",
+			"blanks": [
+				{ "answers": ["isolated", "separate", "unlinked", "independent"] }
+			]
 		}
 	],
 	"granodiorite": [
 		{
-			"topic": "Composition",
-			"prompt": "",
-			"blanks": [{ "answers": [""] }]
+			"topic": "Texture",
+			"prompt": "What cooling rate gave this rock large, visible grains? ____",
+			"blanks": [
+				{ "answers": ["slow", "slow cooling", "slowly"] }
+			]
 		},
 		{
 			"topic": "Minerals",
-			"prompt": "",
-			"blanks": [{ "answers": [""] }]
+			"prompt": "Which feldspar is more abundant than potassium feldspar here? ____",
+			"blanks": [
+				{ "answers": ["plagioclase", "plagioclase feldspar"] }
+			]
 		},
 		{
-			"topic": "USGS critical minerals",
-			"prompt": "",
-			"blanks": [{ "answers": [""] }]
+			"topic": "Composition",
+			"prompt": "Which mineral made of crystalline silica occurs in both granite and granodiorite? ____",
+			"blanks": [
+				{ "answers": ["quartz"] }
+			]
 		},
 		{
 			"topic": "Crystal chemistry",
-			"prompt": "",
-			"blanks": [{ "answers": [""] }]
+			"prompt": "After accounting for shared atoms, how many oxygen atoms per silicon are in quartz? ____",
+			"blanks": [
+				{ "answers": ["two", "2"] }
+			]
 		}
 	],
 	"rhyolite": [
 		{
 			"topic": "Composition",
-			"prompt": "",
-			"blanks": [{ "answers": [""] }]
+			"prompt": "Rhyolite is the volcanic counterpart of ____.",
+			"blanks": [
+				{ "answers": ["granite"] }
+			]
 		},
 		{
-			"topic": "Minerals",
-			"prompt": "",
-			"blanks": [{ "answers": [""] }]
+			"topic": "Texture",
+			"prompt": "Which term means fine-grained? ____",
+			"blanks": [
+				{ "answers": ["aphanitic"] }
+			]
 		},
 		{
-			"topic": "USGS critical minerals",
-			"prompt": "",
-			"blanks": [{ "answers": [""] }]
+			"topic": "Melt chemistry",
+			"prompt": "More linked tetrahedra make silica-rich lava more resistant to flow, or more ____.",
+			"blanks": [
+				{ "answers": ["viscous"] }
+			]
 		},
 		{
-			"topic": "Crystal chemistry",
-			"prompt": "",
-			"blanks": [{ "answers": [""] }]
+			"topic": "Plate tectonics",
+			"prompt": "What is the USGS name for a gap in a descending slab? ____",
+			"blanks": [
+				{ "answers": ["slab window", "a slab window"] }
+			]
 		}
 	],
 	"obsidian": [
 		{
 			"topic": "Composition",
-			"prompt": "",
-			"blanks": [{ "answers": [""] }]
+			"prompt": "Despite its black color, this silica-rich obsidian is ____.",
+			"blanks": [
+				{ "answers": ["felsic"] }
+			]
 		},
 		{
 			"topic": "Minerals",
-			"prompt": "",
-			"blanks": [{ "answers": [""] }]
+			"prompt": "Microcrystals of which magnetic iron oxide can make this glass black? ____",
+			"blanks": [
+				{ "answers": ["magnetite", "Fe3O4"] }
+			]
 		},
 		{
-			"topic": "USGS critical minerals",
-			"prompt": "",
-			"blanks": [{ "answers": [""] }]
+			"topic": "Texture",
+			"prompt": "The shell-like fracture of obsidian is called ____.",
+			"blanks": [
+				{ "answers": ["conchoidal", "conchoidal fracture"] }
+			]
 		},
 		{
 			"topic": "Crystal chemistry",
-			"prompt": "",
-			"blanks": [{ "answers": [""] }]
+			"prompt": "Write the formula of magnetite using digits and exact capitals. ____",
+			"blanks": [
+				{ "answers": ["Fe3O4", "Fe₃O₄"], "case_sensitive": true }
+			]
 		}
 	],
 	"porphyritic_andesite": [
 		{
-			"topic": "Composition",
-			"prompt": "",
-			"blanks": [{ "answers": [""] }]
+			"topic": "Texture",
+			"prompt": "What are the conspicuous early crystals called? ____",
+			"blanks": [
+				{ "answers": ["phenocrysts", "phenocryst"] }
+			]
+		},
+		{
+			"topic": "Cooling history",
+			"prompt": "Which cooled faster, the phenocrysts or the groundmass? ____",
+			"blanks": [
+				{ "answers": ["groundmass", "the groundmass"] }
+			]
 		},
 		{
 			"topic": "Minerals",
-			"prompt": "",
-			"blanks": [{ "answers": [""] }]
-		},
-		{
-			"topic": "USGS critical minerals",
-			"prompt": "",
-			"blanks": [{ "answers": [""] }]
+			"prompt": "Which feldspar forms these pale crystals? ____",
+			"blanks": [
+				{ "answers": ["plagioclase", "plagioclase feldspar"] }
+			]
 		},
 		{
 			"topic": "Crystal chemistry",
-			"prompt": "",
-			"blanks": [{ "answers": [""] }]
+			"prompt": "A change in composition from crystal core to rim is called ____.",
+			"blanks": [
+				{ "answers": ["zoning", "zonation", "compositional zoning"] }
+			]
 		}
 	],
 	"pumice": [
 		{
 			"topic": "Composition",
-			"prompt": "Pumice is primarily composed of ____",
-			"blanks": [{ "answers": ["volcanic glass", "volcanic foam"] }]
+			"prompt": "Pumice is primarily composed of ____.",
+			"blanks": [
+				{ "answers": ["volcanic glass", "glass", "volcanic foam", "glassy foam"] }
+			]
 		},
 		{
 			"topic": "Minerals",
-			"prompt": "One prominent mineral in pumice is ____.",
-			"blanks": [{ "answers": ["quartz"] }]
+			"prompt": "Which crystalline form of silica can occur in felsic pumice? ____",
+			"blanks": [
+				{ "answers": ["quartz"] }
+			]
 		},
 		{
-			"topic": "USGS critical minerals",
-			"prompt": "Pumice is used as an ____ in cleaning, polishing, and scouring ____.",
+			"topic": "Industrial uses",
+			"prompt": "Pumice is used as an ____ in cleaning, polishing and scouring ____.",
 			"blanks": [
 				{ "answers": ["abrasive"] },
-				{ "answers": ["compounds"] }
+				{ "answers": ["compounds", "products"] }
 			]
 		},
 		{
 			"topic": "Crystal chemistry",
-			"prompt": "The chemical formula for quartz is ____.",
+			"prompt": "The chemical formula for quartz is ____. Use digits and exact capitals.",
 			"blanks": [
-				{ "answers": ["SiO2"],
-					"case_sensitive": true
-				}
+				{ "answers": ["SiO2", "SiO₂"], "case_sensitive": true }
 			]
-		}
-	],
-	"basalt": [
-		{
-			"topic": "Composition",
-			"prompt": "Basalt is primarily comprised of ____ and ____.",
-			"blanks": [
-				{ "answers": ["plagioclase"] },
-				{ "answers": ["pyroxene"] }
-			]
-		},
-		{
-			"topic": "Minerals",
-			"prompt": "",
-			"blanks": [{ "answers": [""] }]
-		},
-		{
-			"topic": "USGS critical minerals",
-			"prompt": "",
-			"blanks": [{ "answers": [""] }]
-		},
-		{
-			"topic": "Crystal chemistry",
-			"prompt": "",
-			"blanks": [{ "answers": [""] }]
 		}
 	]
 }

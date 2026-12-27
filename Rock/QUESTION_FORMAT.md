@@ -1,9 +1,9 @@
 # Rock question format
 
-OpenAI Codex wrote the quiz system, the templates, and this guide. Each rock in `rock_questions.json` has templates for composition, minerals, USGS critical minerals, and crystal chemistry.
+OpenAI Codex adapted the quiz system and expanded the field notes, questions and guide. Each specimen has four questions in `rock_questions.json`. Give the player enough evidence in `rock_list.txt` to answer each one. Write one record per line as `rock_id;description` and use `\n` for paragraph breaks.
 
 1. Type your question or sentence in `prompt`. Put four underscores (`____`) wherever a player should click and type an answer.
-2. Replace the empty string in `answers` with the correct answer. Add more strings to that array for other accepted answers to the same blank.
+2. Put the correct answer in `answers`. Add more strings to that array for other accepted answers to the same blank.
 3. For a prompt with multiple blanks, add a separate entry in `blanks` for each marker, in the order they appear in the prompt.
 
 ```json
@@ -17,9 +17,9 @@ OpenAI Codex wrote the quiz system, the templates, and this guide. Each rock in 
 }
 ```
 
-An empty `prompt` keeps a template out of the game until you fill it in. You can add questions by copying a template into the same rock's list.
+An empty `prompt` keeps a template out of the game until you fill it in. You can add questions by copying an existing question into the same rock's list.
 
-For a chemical formula where letter case matters, add `"case_sensitive": true` to that blank:
+For a chemical formula where letter case matters, add `"case_sensitive": true` to that blank.
 
 ```json
 {

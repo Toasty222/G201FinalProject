@@ -1,12 +1,36 @@
 extends CharacterBody3D
 class_name Player
 
+# OpenAI Codex: Keep the three stages of the field sketch in one place.
 enum State {
 	EXPLORING = 0,
 	SCANNING = 1,
 	ANALYZING = 2
 }
 
+const SAMPLE_VIEW = preload("res://Player/SampleView.gd")
+const QUIZ_BLANK_MARKER: String = "____"
+
+@export var jump_strength: float = 5.0
+@export var movement_speed: float = 6.0
+@export var mouse_sensitivity: float = 0.004
+@export var camera_fov: float = 75.0
+
+var current_state: State = State.EXPLORING
+var sample_view := SAMPLE_VIEW.new()
+var selected_rock: Rock
+var reviewing: bool = false
+var info_scroll: VScrollBar
+# OpenAI Codex: Store the descriptions from rock_list.txt by rock ID.
+var rock_text: Dictionary = {}
+# OpenAI Codex: Store authored questions and the current rock's quiz state.
+var rock_questions: Dictionary = {}
+var current_questions: Array = []
+var current_question_index: int = 0
+var answer_inputs: Array[LineEdit] = []
+
+@onready var hud: CanvasLayer = $HudLayer
+@onready var menu_layer: CanvasLayer = $RockMenuLayer
 @onready var head: Node3D = $Head
 @onready var camera: Camera3D = $Head/Camera
 @onready var ray_cast: RayCast3D = $Head/RayCast
@@ -26,171 +50,166 @@ enum State {
 @onready var next_button: Button = $RockMenuLayer/QuizMenu/ScrollContainer/VBoxContainer/ButtonRow/NextButton
 @onready var close_button: Button = $RockMenuLayer/QuizMenu/ScrollContainer/VBoxContainer/ButtonRow/CloseButton
 
-var info_scroll: VScrollBar
-# OpenAI Codex: Store the descriptions from rock_list.txt by rock ID.
-var rock_text: Dictionary = {}
-# OpenAI Codex: Store authored questions and the current rock's quiz state.
-var rock_questions: Dictionary = {}
-var selected_rock_id: String = ""
-var current_questions: Array = []
-var current_question_index: int = 0
-var answer_inputs: Array[LineEdit] = []
-const QUIZ_BLANK_MARKER: String = "____"
-
-@export var jump_strength = 5
-@export var movement_speed = 6.0
-@export var mouse_sensitivity = 0.004
-@export var camera_fov = 75.0 # degrees
-@export var current_state = State.EXPLORING
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-	# OpenAI Codex: Configure the interaction ray and initialize the menu.
+	camera.fov = camera_fov
 	ray_cast.target_position = Vector3(0, 0, -3)
 	ray_cast.enabled = true
 	ray_cast.add_exception(self)
+	_load_rock_text()
+	_load_rock_questions()
+	_prepare_hud()
+	_prepare_menus()
+
+
+# OpenAI Codex: Center the sight on the interaction ray and identify the field site.
+func _prepare_hud() -> void:
+	var sight := Label.new()
+	sight.text = "+"
+	sight.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	sight.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	sight.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	hud.add_child(sight)
+	sight.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var location := Label.new()
+	location.position = Vector2(16, 12)
+	location.text = "Mt. Inverse Abyss  /  Desolation\nWASD  Move     Mouse  Look     F  Headlamp"
+	hud.add_child(location)
+	scan_prompt.hide()
+	for label: Label in [location, sight, scan_prompt]:
+		label.add_theme_constant_override("outline_size", 5)
+
+
+func _prepare_menus() -> void:
 	rock_menu.hide()
 	quiz_menu.hide()
-	proceed_prompt.hide()
-	scan_prompt.hide()
+	# OpenAI Codex: Reserve the same bottom strip for the scan and analysis prompts.
+	var panel := StyleBoxFlat.new()
+	panel.bg_color = Color("191e26")
+	panel.content_margin_left = 18
+	panel.content_margin_right = 18
+	panel.content_margin_top = 10
+	panel.content_margin_bottom = 10
+	rock_menu.add_theme_stylebox_override("panel", panel)
+	quiz_menu.add_theme_stylebox_override("panel", panel)
+	rock_menu.offset_top = -300
+	quiz_menu.offset_top = rock_menu.offset_top
+	menu_layer.add_child(sample_view)
+	menu_layer.move_child(sample_view, 0)
+	sample_view.hide()
+	information.bbcode_enabled = true
 	info_scroll = information.get_v_scroll_bar()
 	info_scroll.value_changed.connect(_on_info_scroll_changed)
 	info_scroll.changed.connect(_update_proceed_prompt)
-	# OpenAI Codex: Read the rock descriptions once when the player starts.
-	_load_rock_text()
-	# OpenAI Codex: Load answer keys and connect the quiz controls.
-	_load_rock_questions()
 	check_button.pressed.connect(_check_answers)
 	next_button.pressed.connect(_next_question)
-	close_button.pressed.connect(_close_quiz)
-	current_state = State.EXPLORING
+	close_button.pressed.connect(_return_to_field)
+	var review := Button.new()
+	review.text = "Review scan"
+	review.pressed.connect(_review_scan)
+	close_button.get_parent().add_child(review)
+	feedback_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+
 
 func _physics_process(delta: float) -> void:
-	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 
-	# Handle jump.
-	# OpenAI Codex: Ignore jump input while either rock panel is open.
-	if not rock_menu.visible and not quiz_menu.visible:
+	var input_dir := Vector2.ZERO
+	if current_state == State.EXPLORING:
 		if Input.is_action_just_pressed("jump") and is_on_floor():
 			velocity.y = jump_strength
-
-	# Get the input direction and handle the movement/deceleration.
-	# As good practice, you should replace UI actions with custom gameplay actions.
-	# OpenAI Codex: Ignore movement input while either rock panel is open.
-	var input_dir := Vector2.ZERO
-	if current_state == State.EXPLORING:#rock_menu.visible and not quiz_menu.visible:
 		input_dir = Input.get_vector("left", "right", "forward", "backward")
 	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
-	if direction:
-		velocity.x = direction.x * movement_speed
-		velocity.z = direction.z * movement_speed
-	else:
-		velocity.x = move_toward(velocity.x, 0, movement_speed)
-		velocity.z = move_toward(velocity.z, 0, movement_speed)
-
+	velocity.x = direction.x * movement_speed
+	velocity.z = direction.z * movement_speed
 	move_and_slide()
+	scan_prompt.visible = current_state == State.EXPLORING and ray_cast.get_collider() is Rock
 
-	# OpenAI Codex: Show the scan prompt while looking at a rock.
-	var hit := ray_cast.get_collider() as Node
-	if not rock_menu.visible and not quiz_menu.visible and hit != null and hit.is_in_group("rocks"):
-		scan_prompt.show()
-	else:
-		scan_prompt.hide()
 
-#NOTE: Use this to debug which state the player is in.
-	#match current_state:
-		#0:
-			#print("EXPLORING")
-		#1:
-			#print("SCANNING")
-		#2:
-			#print("ANALYZING")
-
+# OpenAI Codex: Consume the action that changes stages before it reaches the new panel.
 func _input(event: InputEvent) -> void:
-	# OpenAI Codex: Keep the quiz open while typing, and close it with Exit.
-	if quiz_menu.visible:
+	var click: bool = event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed
+	if current_state != State.EXPLORING:
+		# Edit by Toasty: Use the project's exit action to close either panel.
 		if event.is_action_pressed("exit"):
-			_close_quiz()
-		if event.is_action_pressed("proceed"):
-			_check_answers()
+			_return_to_field()
+		elif current_state == State.SCANNING:
+			if not _at_end_of_scan() or not (click or event.is_action_pressed("proceed")):
+				return
+			_open_quiz()
+		elif event.is_action_pressed("proceed"):
+			if next_button.disabled:
+				_check_answers()
+			else:
+				_next_question()
+		else:
+			return
+		get_viewport().set_input_as_handled()
 		return
 
-	# OpenAI Codex: Handle menu dismissal before normal player input.
-	# Edit by Toasty: Changed ui_cancel in event.is_action_pressed to exit.
-	# Edit by Toasty: Moved event.pressed annd proceed_prompt visible inside the elif.
-	if rock_menu.visible:
-		if event.is_action_pressed("exit"):
-			_close_rock_menu()
-		elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
-			if event.pressed and proceed_prompt.visible:
-				_open_quiz()
-				get_viewport().set_input_as_handled()
-		return
 	if event.is_action_pressed("quit_game"):
 		get_tree().quit()
-
-	# OpenAI Codex: Toggle the headlamp once for each flashlight key press.
-	if event.is_action_pressed("flashlight"):
+	elif event.is_action_pressed("flashlight"):
 		headlamp.visible = not headlamp.visible
-		return
-
-	if event is InputEventMouseMotion:
+	elif event is InputEventMouseMotion:
 		rotate_y(-event.relative.x * mouse_sensitivity)
 		head.rotate_x(-event.relative.y * mouse_sensitivity)
-		head.rotation.x = clamp(head.rotation.x, deg_to_rad(-70), deg_to_rad(70))
-	# OpenAI Codex: Check the ray on left-click and open the menu for rocks.
-	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
-		if event.pressed:
-			ray_cast.force_raycast_update()
-			if not ray_cast.is_colliding():
-				print("Ray cast: no hit")
-				return
+		head.rotation.x = clampf(head.rotation.x, deg_to_rad(-70), deg_to_rad(70))
+	elif click:
+		ray_cast.force_raycast_update()
+		var rock := ray_cast.get_collider() as Rock
+		if rock:
+			_scan(rock)
+			get_viewport().set_input_as_handled()
 
-			var collider := ray_cast.get_collider()
-			if collider is Node:
-				#print("Ray cast hit: ", collider.name, " | rock: ", collider.is_in_group("rocks"))
-				if collider.is_in_group("rocks"):
-					# OpenAI Codex: Show the description for the scanned rock ID.
-					var rock := collider as Rock
-					if rock != null:
-						# OpenAI Codex: Remember which rock supplies the quiz and answer key.
-						selected_rock_id = rock.rock_id
-						information.text = str(rock_text.get(rock.rock_id, "No information for this rock yet."))
-						_open_rock_menu()
-						current_state = State.SCANNING
-			else:
-				print("Ray cast hit: ", collider)
 
-# OpenAI Codex: Open the rock menu and reset its scroll position.
-func _open_rock_menu() -> void:
-	rock_menu.show()
-	proceed_prompt.hide()
-	info_scroll.value = 0
+func _scan(rock: Rock) -> void:
+	selected_rock = rock
+	current_questions = rock_questions.get(rock.rock_id, [])
+	current_question_index = 0
+	reviewing = false
+	hud.hide()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	var description: String = rock_text.get(rock.rock_id, "No information for this rock yet.")
+	information.text = "[b]%s   /   Lab specimen[/b]\n%s" % [rock.rock_id.capitalize(), description.replace("\n", "\n\n")]
+	_open_rock_menu()
+
+
+func _review_scan() -> void:
+	reviewing = true
+	_open_rock_menu()
+
+
+func _open_rock_menu() -> void:
+	current_state = State.SCANNING
+	quiz_menu.hide()
+	rock_menu.show()
+	sample_view.display(selected_rock, rock_menu, false)
+	info_scroll.value = 0
 	call_deferred("_update_proceed_prompt")
 
-# OpenAI Codex: Close the rock menu and recapture the mouse.
-func _close_rock_menu() -> void:
-	rock_menu.hide()
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-	current_state = State.EXPLORING
 
-# OpenAI Codex: Replace the rock description with this rock's questions.
 func _open_quiz() -> void:
+	current_state = State.ANALYZING
 	rock_menu.hide()
 	quiz_menu.show()
-	current_questions = rock_questions.get(selected_rock_id, [])
-	current_question_index = 0
-	_show_question()
-	current_state = State.ANALYZING
+	sample_view.display(selected_rock, quiz_menu, true)
+	if not reviewing:
+		_show_question()
+	elif not answer_inputs.is_empty():
+		answer_inputs[0].grab_focus()
 
-# OpenAI Codex: Return to the game when the player closes or finishes the quiz.
-func _close_quiz() -> void:
+
+func _return_to_field() -> void:
+	rock_menu.hide()
 	quiz_menu.hide()
+	sample_view.hide()
+	hud.show()
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	current_state = State.EXPLORING
+
 
 # OpenAI Codex: Build the prompt and answer boxes for the current question.
 func _show_question() -> void:
@@ -212,7 +231,10 @@ func _show_question() -> void:
 	var question: Dictionary = current_questions[current_question_index]
 	var blanks: Array = question.get("blanks", [])
 	var prompt := str(question.get("prompt", ""))
-	topic_label.text = "%s (%d of %d)" % [str(question.get("topic", "Question")), current_question_index + 1, current_questions.size()]
+	topic_label.text = "%s   /   %s   (%d of %d)" % [
+		selected_rock.rock_id.capitalize(), question.get("topic", "Question"),
+		current_question_index + 1, current_questions.size()
+	]
 	question_prompt.text = prompt
 	check_button.show()
 	next_button.show()
@@ -238,6 +260,7 @@ func _show_question() -> void:
 	if not answer_inputs.is_empty():
 		answer_inputs[0].grab_focus()
 
+
 # OpenAI Codex: Wrap prompt words and clickable blanks together as the panel resizes.
 func _add_inline_blanks(prompt: String, blanks: Array) -> void:
 	var blank_index: int = 0
@@ -256,6 +279,7 @@ func _add_inline_blanks(prompt: String, blanks: Array) -> void:
 				input.placeholder_text = QUIZ_BLANK_MARKER
 				blank_index += 1
 
+
 # OpenAI Codex: Store the typed inputs in the same order as their answer keys.
 func _add_answer_input(parent: Container, blank: Dictionary) -> LineEdit:
 	var input := LineEdit.new()
@@ -265,13 +289,17 @@ func _add_answer_input(parent: Container, blank: Dictionary) -> LineEdit:
 	answer_inputs.append(input)
 	return input
 
+
 # OpenAI Codex: Require another check if an answer changes after validation.
 func _on_answer_changed(_new_text: String) -> void:
 	feedback_label.text = ""
 	next_button.disabled = true
 
+
 # OpenAI Codex: Compare each response with every accepted answer for that blank.
 func _check_answers() -> void:
+	if current_questions.is_empty():
+		return
 	var question: Dictionary = current_questions[current_question_index]
 	var blanks: Array = question.get("blanks", [])
 	var correct_count: int = 0
@@ -293,8 +321,9 @@ func _check_answers() -> void:
 		feedback_label.text = "All answers are correct. Click %s to continue." % next_button.text
 		next_button.disabled = false
 	else:
-		feedback_label.text = "%d of %d answers are correct. Try the remaining blanks again." % [correct_count, answer_inputs.size()]
+		feedback_label.text = "%d of %d answers are correct. Try again or review the scan." % [correct_count, answer_inputs.size()]
 		next_button.disabled = true
+
 
 # OpenAI Codex: Ignore extra spaces; optionally preserve formula capitalization.
 func _normalize_answer(answer: String, case_sensitive: bool = false) -> String:
@@ -304,24 +333,39 @@ func _normalize_answer(answer: String, case_sensitive: bool = false) -> String:
 	var words := normalized.split(" ", false)
 	return " ".join(words)
 
+
 # OpenAI Codex: Continue through this rock's questions after correct answers.
 func _next_question() -> void:
+	if next_button.disabled:
+		return
 	current_question_index += 1
 	if current_question_index >= current_questions.size():
-		_close_quiz()
+		_return_to_field()
 		return
 	_show_question()
+
 
 # OpenAI Codex: Refresh the prompt when the information scrolls.
 func _on_info_scroll_changed(_value: float) -> void:
 	_update_proceed_prompt()
 
-# OpenAI Codex: Show the prompt once the end of the text is visible.
+
+# OpenAI Codex: Keep the footer height fixed so showing the prompt cannot move the last line.
+func _at_end_of_scan() -> bool:
+	return info_scroll.value >= info_scroll.max_value - info_scroll.page - 1.0
+
+
 func _update_proceed_prompt() -> void:
-	if rock_menu.visible and info_scroll.value >= info_scroll.max_value - info_scroll.page - 1.0:
-		proceed_prompt.show()
+	if not rock_menu.visible:
+		return
+	if not _at_end_of_scan():
+		proceed_prompt.text = "Scroll down to continue"
+	elif reviewing:
+		proceed_prompt.text = "Click or Enter to resume analysis"
 	else:
-		proceed_prompt.hide()
+		proceed_prompt.text = "Click or Enter to split sample and analyze"
+	proceed_prompt.text += "     /     Esc to explore"
+
 
 # OpenAI Codex: Load rock IDs and descriptions from rock_list.txt.
 func _load_rock_text() -> void:
@@ -345,6 +389,7 @@ func _load_rock_text() -> void:
 			continue
 
 		rock_text[rock_id] = description.replace("\\n", "\n")
+
 
 # OpenAI Codex: Read question sets by rock ID and skip incomplete answer keys.
 func _load_rock_questions() -> void:
