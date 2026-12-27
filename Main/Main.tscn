@@ -1,7 +1,10 @@
-[gd_scene load_steps=7 format=3 uid="uid://nmiypatcu4yq"]
+[gd_scene load_steps=10 format=3]
 
-[ext_resource type="Script" uid="uid://dsx0y7valo2c4" path="res://Main/Main.gd" id="1_amygn"]
-[ext_resource type="PackedScene" uid="uid://2jkhwtwtbfrr" path="res://Player/Player.tscn" id="1_lxy7q"]
+[ext_resource type="Script" path="res://Main/Main.gd" id="1_amygn"]
+[ext_resource type="PackedScene" path="res://Player/Player.tscn" id="1_lxy7q"]
+[ext_resource type="Script" path="res://Player/Player.gd" id="3_6aewd"]
+[ext_resource type="PackedScene" path="res://UI/UI.tscn" id="4_u2i7p"]
+[ext_resource type="Script" path="res://UI/UI.gd" id="5_hh5pf"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_2degd"]
 
@@ -25,8 +28,9 @@ shape = SubResource("BoxShape3D_lxy7q")
 transform = Transform3D(7.26, 0, 0, 0, 0.299, 0, 0, 0, 9, 0, 0, 0)
 mesh = SubResource("BoxMesh_2degd")
 
-[node name="Player" parent="." instance=ExtResource("1_lxy7q")]
+[node name="Player" type="CharacterBody3D" parent="." instance=ExtResource("1_lxy7q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 2, 1)
+script = ExtResource("3_6aewd")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_lxy7q")
@@ -34,3 +38,6 @@ environment = SubResource("Environment_lxy7q")
 [node name="DirectionalLight" type="DirectionalLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 0.7805613, 0.6250792, 0, -0.6250792, 0.7805613, 0, 1.6748071, 1.0908909)
 light_energy = 0.5
+
+[node name="UI" type="CanvasLayer" parent="." instance=ExtResource("4_u2i7p")]
+script = ExtResource("5_hh5pf")

@@ -2,6 +2,8 @@ extends Node
 class_name Main
 
 # OpenAI Codex: A drained basalt channel with a roof opening and ledges at an old flow level.
+const ROCK_DATABASE = preload("res://RockData/RockDatabase.gd")
+const FIELD_UI = preload("res://UI/UI.gd")
 const ROCK_SCENE: PackedScene = preload("res://Rock/Rock.tscn")
 const BASALT: Color = Color("414451")
 const FLOOR: Color = Color("696673")
@@ -9,6 +11,9 @@ const ROOF: Color = Color("565769")
 const LEDGE: Color = Color("65544e")
 const SPACING: float = 3.0
 
+var database := ROCK_DATABASE.new()
+
+@onready var ui: FIELD_UI = $UI
 @onready var tube: StaticBody3D = $StaticBody
 @onready var floor_mesh: MeshInstance3D = $StaticBody/MeshInstance
 @onready var floor_collision: CollisionShape3D = $StaticBody/CollisionShape
@@ -16,13 +21,25 @@ const SPACING: float = 3.0
 
 
 func _ready() -> void:
-	# OpenAI Codex: The player has already loaded the field notes. Spawn one block per entry.
-	var samples: Array = player.rock_text.keys()
+	# OpenAI Codex: Coordinate the player, geology data and interface here.
+	player.scan_available.connect(ui.show_scan_prompt)
+	player.scan_requested.connect(_inspect_rock)
+	ui.inspection_closed.connect(_resume_exploration)
+	var samples: Array[String] = database.descriptions.keys()
 	var length: float = 6.0 + ceilf(samples.size() / 2.0) * SPACING
 	_build_tube(length)
 	player.position.y = 1.0
 	for index: int in range(samples.size()):
 		_place_sample(samples[index], index)
+
+
+func _inspect_rock(rock: Rock) -> void:
+	player.set_exploring(false)
+	ui.show_scan(rock, database.descriptions[rock.rock_id], database.questions.get(rock.rock_id, []))
+
+
+func _resume_exploration() -> void:
+	player.set_exploring(true)
 
 
 func _build_tube(length: float) -> void:
@@ -80,6 +97,7 @@ func _set_slab(mesh: MeshInstance3D, collision: CollisionShape3D, at: Vector3, s
 func _place_sample(rock_id: String, index: int) -> void:
 	var rock := ROCK_SCENE.instantiate() as Rock
 	rock.rock_id = rock_id
+	rock.sample_color = database.colors[rock_id]
 	rock.name = rock_id
 	if index == 0:
 		rock.position = Vector3(1, 0.5, -1.25)

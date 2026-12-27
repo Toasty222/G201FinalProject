@@ -1,6 +1,6 @@
-[gd_scene load_steps=3 format=3 uid="uid://2jkhwtwtbfrr"]
+[gd_scene load_steps=3 format=3]
 
-[ext_resource type="Script" uid="uid://cyqw7lhssjib8" path="res://Player/Player.gd" id="1_1t50e"]
+[ext_resource type="Script" path="res://Player/Player.gd" id="1_1t50e"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_l2ndj"]
 
@@ -20,96 +20,3 @@ spot_range = 10.0
 spot_angle = 30.0
 
 [node name="RayCast" type="RayCast3D" parent="Head"]
-
-[node name="RockMenuLayer" type="CanvasLayer" parent="."]
-
-[node name="RockMenu" type="PanelContainer" parent="RockMenuLayer"]
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -277.0
-grow_horizontal = 2
-grow_vertical = 0
-
-[node name="VBoxContainer" type="VBoxContainer" parent="RockMenuLayer/RockMenu"]
-layout_mode = 2
-
-[node name="Information" type="RichTextLabel" parent="RockMenuLayer/RockMenu/VBoxContainer"]
-custom_minimum_size = Vector2(0, 250)
-layout_mode = 2
-text = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-
-[node name="ProceedPrompt" type="Label" parent="RockMenuLayer/RockMenu/VBoxContainer"]
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 0, 1)
-text = "Click to proceed."
-
-[node name="QuizMenu" type="PanelContainer" parent="RockMenuLayer"]
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -330.0
-grow_horizontal = 2
-grow_vertical = 0
-
-[node name="ScrollContainer" type="ScrollContainer" parent="RockMenuLayer/QuizMenu"]
-layout_mode = 2
-
-[node name="VBoxContainer" type="VBoxContainer" parent="RockMenuLayer/QuizMenu/ScrollContainer"]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="TopicLabel" type="Label" parent="RockMenuLayer/QuizMenu/ScrollContainer/VBoxContainer"]
-layout_mode = 2
-
-[node name="PromptLabel" type="Label" parent="RockMenuLayer/QuizMenu/ScrollContainer/VBoxContainer"]
-layout_mode = 2
-autowrap_mode = 3
-
-[node name="AnswerFields" type="VBoxContainer" parent="RockMenuLayer/QuizMenu/ScrollContainer/VBoxContainer"]
-layout_mode = 2
-
-[node name="FeedbackLabel" type="Label" parent="RockMenuLayer/QuizMenu/ScrollContainer/VBoxContainer"]
-layout_mode = 2
-
-[node name="ButtonRow" type="HBoxContainer" parent="RockMenuLayer/QuizMenu/ScrollContainer/VBoxContainer"]
-layout_mode = 2
-
-[node name="CheckButton" type="Button" parent="RockMenuLayer/QuizMenu/ScrollContainer/VBoxContainer/ButtonRow"]
-layout_mode = 2
-text = "Check answers"
-
-[node name="NextButton" type="Button" parent="RockMenuLayer/QuizMenu/ScrollContainer/VBoxContainer/ButtonRow"]
-layout_mode = 2
-text = "Next question"
-
-[node name="CloseButton" type="Button" parent="RockMenuLayer/QuizMenu/ScrollContainer/VBoxContainer/ButtonRow"]
-layout_mode = 2
-text = "Close"
-
-[node name="HudLayer" type="CanvasLayer" parent="."]
-
-[node name="ScanPrompt" type="Label" parent="HudLayer"]
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -83.5
-offset_top = -123.0
-offset_right = 83.5
-offset_bottom = -100.0
-grow_horizontal = 2
-grow_vertical = 0
-text = "Click to scan this rock"

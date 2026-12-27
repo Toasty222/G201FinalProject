@@ -1,6 +1,20 @@
 # Rock question format
 
-OpenAI Codex adapted the quiz system and expanded the field notes, questions and guide. Each specimen has four questions in `rock_questions.json`. Give the player enough evidence in `rock_list.txt` to answer each one. Write one record per line as `rock_id;description` and use `\n` for paragraph breaks.
+OpenAI Codex adapted the quiz system and expanded the field notes, questions and guide. Each specimen has four questions in `rock_questions.json`. Give the player enough evidence in the scan to answer each one.
+
+## Specimens
+
+Edit `rock_list.csv` as comma-separated UTF-8 text. Keep the header and the three columns in order. Each row creates one specimen. Use a unique lowercase ID with underscores, a hex color and a description. Use actual line breaks inside quoted descriptions for paragraphs. Double any embedded quotation marks.
+
+```csv
+rock_id,color,description
+basalt,#535460,"This mafic lava cooled quickly, forming tiny grains.
+The fine-grained texture is called aphanitic."
+```
+
+The ID must match the key in `rock_questions.json`. Row order determines placement. Keep `rock_list.csv.import` alongside the table so Redot packages the CSV as raw data. Restart the project to load edits and export again to update a packaged build.
+
+## Questions
 
 1. Type your question or sentence in `prompt`. Put four underscores (`____`) wherever a player should click and type an answer.
 2. Put the correct answer in `answers`. Add more strings to that array for other accepted answers to the same blank.

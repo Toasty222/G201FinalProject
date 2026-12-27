@@ -1,0 +1,75 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://UI/UI.gd" id="1_6dd3c"]
+
+[node name="UI" type="CanvasLayer"]
+script = ExtResource("1_6dd3c")
+
+[node name="Hud" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="ScanPrompt" type="Label" parent="Hud"]
+layout_mode = 0
+text = "Click to scan this rock"
+
+[node name="Sight" type="Label" parent="Hud"]
+layout_mode = 0
+text = "+"
+
+[node name="Location" type="Label" parent="Hud"]
+layout_mode = 0
+text = "Mt. Inverse Abyss  /  Desolation
+WASD  Move     Mouse  Look     F  Headlamp"
+
+[node name="RockMenu" type="PanelContainer" parent="."]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="RockMenu"]
+layout_mode = 2
+
+[node name="Information" type="RichTextLabel" parent="RockMenu/VBoxContainer"]
+custom_minimum_size = Vector2(0, 250)
+layout_mode = 2
+
+[node name="ProceedPrompt" type="Label" parent="RockMenu/VBoxContainer"]
+layout_mode = 2
+
+[node name="QuizMenu" type="PanelContainer" parent="."]
+
+[node name="ScrollContainer" type="ScrollContainer" parent="QuizMenu"]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="QuizMenu/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TopicLabel" type="Label" parent="QuizMenu/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="PromptLabel" type="Label" parent="QuizMenu/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="AnswerFields" type="VBoxContainer" parent="QuizMenu/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="FeedbackLabel" type="Label" parent="QuizMenu/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="ButtonRow" type="HBoxContainer" parent="QuizMenu/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="CheckButton" type="Button" parent="QuizMenu/ScrollContainer/VBoxContainer/ButtonRow"]
+layout_mode = 2
+text = "Check answers"
+
+[node name="NextButton" type="Button" parent="QuizMenu/ScrollContainer/VBoxContainer/ButtonRow"]
+layout_mode = 2
+text = "Next question"
+
+[node name="CloseButton" type="Button" parent="QuizMenu/ScrollContainer/VBoxContainer/ButtonRow"]
+layout_mode = 2
+text = "Close"
+
+[node name="ReviewButton" type="Button" parent="QuizMenu/ScrollContainer/VBoxContainer/ButtonRow"]
+layout_mode = 2
+text = "Review scan"

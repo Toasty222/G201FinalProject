@@ -8,6 +8,19 @@ G-201 field prototype for Redot 26.3. Run `Main/Main.tscn`. The fictional Mt. In
 
 The split is a static model. The cave specimen stays intact for repeat testing. The prototype has no scoring, audio or animation.
 
+## How the prototype fits together
+
+- [Main](Main/Main.gd) builds the tube, places specimens and connects player signals to the interface. Ground and walls stay here while they are static.
+- [Player](Player/Player.gd) handles movement, mouse look, the headlamp and the scan ray. It reports whether it can scan and which rock was selected.
+- [Field UI](UI/UI.tscn) owns the HUD, field notes and analysis panels. [UI.gd](UI/UI.gd) handles the three states and reports when inspection closes. [SampleView](UI/SampleView.gd) shows the intact or split model using a separate camera and light.
+- [RockDatabase](RockData/RockDatabase.gd) reads the [specimen CSV](RockData/rock_list.csv) and [questions JSON](RockData/rock_questions.json) once at startup. Both use the same rock IDs. See the [editing guide](RockData/QUESTION_FORMAT.md).
+
+## Target and scope
+
+The primary test build is the **Windows Desktop** x86-64 export with embedded game data, run on Linux through Wine or Proton. The native Linux preset remains available. Both presets include CSV and JSON.
+
+Keep the prototype focused on one tube and the explore, scan, analyze, return loop. The next proposed playtest uses simple geometry for a handheld scanner. Check that the player can aim, read the display and resume exploring without losing their bearings. Leave detailed art, animation and sound for a later pass.
+
 ## Field sources
 
 The G-201 archive supplied the gameplay sketch, sample photo, lab observations and setting. The landscape references were Kaʻū Desert, Landmannalaugar and Loowit (Mount St. Helens).
@@ -18,4 +31,4 @@ The G-201 archive supplied the gameplay sketch, sample photo, lab observations a
 - [Oregon State University](https://volcano.oregonstate.edu/volcanic-minerals/obsidian) and [Caltech’s study of fire obsidian](https://www.its.caltech.edu/~chima/publications/2007CM_Fire_obsidian.pdf) provide background on glass and magnetite inclusions.
 - The USGS describes the [mostly solid mantle](https://www.usgs.gov/faqs/are-tectonic-plates-floating-magma) and [core layers](https://apps.usgs.gov/thesaurus/term-simple.php?code=211&thcode=2). The [International Mineralogical Association](https://www.mineralogy-ima.org/Former_CCM_pages_act.htm) covers the history of classification.
 
-OpenAI Codex adapted the prototype code and wrote the scan and quiz additions. See [the question guide](Rock/QUESTION_FORMAT.md) to edit the content.
+OpenAI Codex adapted the prototype code and wrote the scan and quiz additions. See [the question guide](RockData/QUESTION_FORMAT.md) to edit the content.
