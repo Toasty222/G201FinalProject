@@ -21,6 +21,19 @@ The primary test build is the **Windows Desktop** x86-64 export with embedded ga
 
 Keep the prototype focused on one tube and the explore, scan, analyze, return loop. The next proposed playtest uses simple geometry for a handheld scanner. Check that the player can aim, read the display and resume exploring without losing their bearings. Leave detailed art, animation and sound for a later pass.
 
+## Licensing and creator permissions
+
+**Gameplay recordings, livestreams and educational demonstrations are welcome, including monetized ones.** Contribute something of your own. Your own gameplay counts, even without commentary. You can show the in-game art and keep incidental soundtrack audio in your presentation without asking first.
+
+| Material | Terms |
+| --- | --- |
+| Code, technical documentation and functional scene definitions | [MIT](LICENSES/MIT.txt) |
+| Original educational content and nonmusical sound effects | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| Toasty222's original artwork, models and soundtrack | [All rights reserved, with gameplay and presentation permissions](LICENSE.md#artwork-and-music) |
+| Third-party works | Their respective terms |
+
+See [the full policy](LICENSE.md) for attribution, examples and how to request permission for other uses.
+
 ## Field sources
 
 The G-201 archive supplied the gameplay sketch, sample photo, lab observations and setting. The landscape references were Kaʻū Desert, Landmannalaugar and Loowit (Mount St. Helens).
