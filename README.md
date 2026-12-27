@@ -1,6 +1,6 @@
 # Cavern Crawler
 
-G-201 field prototype for Redot 26.3. Run `Main/Main.tscn`. The fictional Mt. Inverse Abyss stands in the Desolation desert. The tube has basalt walls, ledges from an earlier lava level and a roof opening. Its 13 colored blocks represent comparison specimens from the lab tray. They did not all form in the tube.
+G-201 field prototype for Redot 26.3. Run `Main/Main.tscn`. The fictional Mt. Inverse Abyss stands in the Desolation Desert. The tube has basalt walls, ledges from an earlier lava level and a roof opening. Its 13 colored blocks represent comparison specimens from the lab tray. They did not all form in the tube.
 
 1. Explore with WASD and the mouse. Space jumps and F switches the headlamp. Aim at a nearby block and left-click to scan.
 2. Read the scan to the end. Click or press Enter to split the sample in the inspection view.
