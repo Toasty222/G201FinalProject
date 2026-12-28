@@ -1,3 +1,12 @@
 # Redot 4+ specific ignores
 .godot/
 /android/
+
+# Keep optional release artwork, models, music and their import metadata local.
+# Public scenes must still work with placeholders when this folder is absent.
+/PrivateAssets/
+
+# Packaged builds can contain the private assets.
+/Builds/
+/*.exe
+/*.pck
